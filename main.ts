@@ -1,18 +1,24 @@
-// Emberfall Tactics — entry hand-in program (Node 22+, standard library only).
+// Emberfall Tactics v2 — entry hand-in program (Node 22+, standard library only).
 //
 // The game is the static site under game/: index.html plus ES modules split by
-// job (terrain, units, missions, pathfinding, combat, ai, render, input,
-// audio, shots, main), drawn and synthesized entirely in code — no build
-// step, no assets, no network. This program hands it in: it copies game/ and
-// screenshots/ from beside this file into the output directory and writes
-// dossier.json there with buildDossier from the vendored make.fun library,
-// the summary the judge reads (contact sheet + source outline).
+// job (terrain, units, missions, pathfinding, combat, status-effects,
+// leveling, ai, particles, render, input, audio, music, shots, main), drawn
+// and synthesized entirely in code — no build step, no assets, no network.
+// Six missions (rout, defend, seize, escort, survive, slay the Warlord),
+// status effects with visible chips, hero levels and promotions carried
+// across the campaign, potions/elixirs/bombs, three difficulties, enemy
+// intent tags, flanking, crits, particles, screenshake, and a chiptune
+// battle loop with richer synthesized effects.
+// This program hands it in: it copies game/ and screenshots/ from beside
+// this file into the output directory and writes dossier.json there with
+// buildDossier from the vendored make.fun library, the summary the judge
+// reads (contact sheet + source outline).
 //
 // In the grader the output directory is /output. Locally, MAKEFUN_OUTPUT_DIR
 // stands in for it, and the run is deterministic — same input, same bytes:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // Play the game locally with `node serve.ts`, then open the printed address.
-// Screenshot scenes are staged with ?shot=cover|combat|mission|victory and
+// Screenshot scenes are staged with ?shot=cover|combat|mission|campaign and
 // listed in shots.json; ?seed=N makes every battle reproducible.
 
 import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
@@ -61,7 +67,7 @@ copyEntryIntoOutput();
 try {
   const dossier = buildDossier(outputDir, caps);
   writeFileSync(join(outputDir, 'dossier.json'), dossier);
-  console.log(`Emberfall Tactics handed in: ${describeOutput()}; dossier.json (${dossier.length} bytes) in ${outputDir}`);
+  console.log(`Emberfall Tactics v2 handed in: ${describeOutput()}; dossier.json (${dossier.length} bytes) in ${outputDir}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // The grader keeps a run's output from you, so this local message is where
